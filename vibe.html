@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Vibe Generator</title>
+    <!-- Load Tailwind CSS for instant, clean styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for a nice default font and colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'vibe-purple': '#6b46c1',
+                        'vibe-light': '#f3f4f6',
+                        'vibe-dark': '#1f2937',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ensures the background covers the whole screen */
+        body {
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans p-4">
+
+    <!-- Main Card Container -->
+    <div class="max-w-md w-full bg-white p-8 rounded-xl shadow-2xl border border-gray-200">
+        <h1 class="text-3xl font-extrabold text-vibe-dark mb-6 text-center">Your Daily Vibe</h1>
+
+        <!-- Affirmation Display Area -->
+        <div class="min-h-[120px] flex items-center justify-center bg-vibe-light/50 p-6 rounded-lg mb-8 shadow-inner">
+            <p id="affirmation-text" class="text-xl font-medium text-vibe-purple text-center italic transition duration-500 ease-in-out">
+                Click the button below to get your first dose of good vibes!
+            </p>
+        </div>
+
+        <!-- Action Button -->
+        <button id="generate-button"
+            class="w-full py-3 bg-vibe-purple text-white font-bold rounded-lg shadow-md hover:bg-vibe-purple/80 transition transform duration-150 active:scale-95 focus:outline-none focus:ring-4 focus:ring-vibe-purple/50">
+            Generate Vibe
+        </button>
+    </div>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // 1. The Data: An array (list) of affirmations
+        const affirmations = [
+            "I embrace the opportunities that come my way.",
+            "My questions lead to deeper understanding and success.",
+            "I trust my abilities and my professional judgment.",
+            "I am capable of achieving my goals.",
+            "I am a thorough and valuable asset to my team.",
+            "Today is a day for clarity and positive progress.",
+            "I learn quickly and adapt easily to new information.",
+            "My perspective is unique and necessary.",
+            "I am enough"
+        ];
+
+        // 2. The Logic: Function to pick and display a random affirmation
+        function generateRandomVibe() {
+            // Pick a random number between 0 and the last index of the array
+            const randomIndex = Math.floor(Math.random() * affirmations.length);
+            
+            // Get the random affirmation text
+            const randomAffirmation = affirmations[randomIndex];
+            
+            // Find the element on the page where the text should go
+            const affirmationElement = document.getElementById('affirmation-text');
+            
+            // Update the text content of that element
+            affirmationElement.textContent = randomAffirmation;
+        }
+
+        // 3. The Hook: Connect the function to the button click
+        document.getElementById('generate-button').addEventListener('click', generateRandomVibe);
+
+        // Optional: Run once on load to show a starting vibe
+        window.onload = generateRandomVibe;
+    </script>
+</body>
+</html>
